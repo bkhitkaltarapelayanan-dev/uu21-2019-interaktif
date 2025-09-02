@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>UU No. 21 Tahun 2019 - Interaktif</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(12, 50px); gap: 5px; }
+    .box {
+      background: #f4f4f4;
+      border: 1px solid #aaa;
+      text-align: center;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: 0.2s;
+    }
+    .box:hover { background: #ddd; }
+    #penjelasan {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #333;
+      border-radius: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>UU Nomor 21 Tahun 2019</h1>
+  <p>Klik nomor pasal untuk melihat penjelasan:</p>
+  
+  <div class="grid" id="pasalGrid"></div>
+  
+  <div id="penjelasan"></div>
+  
+  <script>
+    // Data penjelasan (isi bisa kamu lengkapi sesuai kebutuhan)
+    const penjelasanPasal = {
+      1: "Pasal 1 berisi Ketentuan Umum mengenai definisi dan istilah.",
+      2: "Pasal 2 menjelaskan asas dan tujuan karantina.",
+      3: "Pasal 3 membahas ruang lingkup karantina.",
+      13: "Pasal 13 berisi penetapan jenis HPHK, HPIK, OPTK, dan media pembawa.",
+      27: "Pasal 27 membahas ketentuan teknis mengenai pelaksanaan karantina.",
+      96: "Pasal 96 adalah ketentuan penutup."
+      // Tambahkan semua pasal sesuai kebutuhan
+    };
+
+    // Generate kotak pasal
+    const grid = document.getElementById("pasalGrid");
+    for (let i = 1; i <= 96; i++) {
+      let box = document.createElement("div");
+      box.className = "box";
+      box.innerText = i;
+      box.onclick = () => tampilkanPenjelasan(i);
+      grid.appendChild(box);
+    }
+
+    // Fungsi menampilkan penjelasan
+    function tampilkanPenjelasan(nomor) {
+      const div = document.getElementById("penjelasan");
+      div.style.display = "block";
+      div.innerHTML = `<h2>Pasal ${nomor}</h2><p>${penjelasanPasal[nomor] || "Penjelasan belum tersedia."}</p>`;
+    }
+  </script>
+</body>
+</html>
